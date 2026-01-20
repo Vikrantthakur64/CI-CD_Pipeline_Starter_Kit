@@ -1,0 +1,22 @@
+name: CD Pipeline
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t my-app:latest .
+
+      - name: Run Docker container
+        run: |
+          docker stop my-app || true
+          docker rm my-app || true
+          docker run -d -p 3000:3000 --name my-app my-app:latest

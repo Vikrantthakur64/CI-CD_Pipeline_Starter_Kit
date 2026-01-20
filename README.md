@@ -1,9 +1,32 @@
-# React Native JS Starter
+# CI/CD Pipeline Starter Kit
 
-Minimal JavaScript-based React Native project.
+## What this kit provides
+- GitHub Actions CI & CD
+- Docker-based deployment
+- GitLab CI support
+- Jenkins pipeline
+- Makefile for local usage
 
-## Run
+## CI (Continuous Integration)
+Runs on every push and pull request:
+- Install dependencies
+- Run tests
+- Build application
 
-npm install
-npm run android
-npm run iosn
+## CD (Continuous Deployment)
+Runs on main branch:
+- Build Docker image
+- Run container
+
+## Local Development
+```bash
+docker-compose up --build
+```
+
+## Makefile Usage
+```bash
+make install
+make test
+make build
+make run
+```
